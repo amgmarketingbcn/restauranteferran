@@ -1,0 +1,2 @@
+ALTER TABLE public.reservation_requests DROP CONSTRAINT reservation_requests_guests_check;
+ALTER TABLE public.reservation_requests ADD CONSTRAINT reservation_requests_guests_check CHECK (guests BETWEEN 1 AND 12);

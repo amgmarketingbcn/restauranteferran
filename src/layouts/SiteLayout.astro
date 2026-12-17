@@ -1,0 +1,41 @@
+---
+import "@/styles.css";
+import type { Lang, PageKey } from "@/lib/i18n";
+import { AstroSite } from "@/components/astro-site";
+
+interface Props {
+  lang: Lang;
+  page: PageKey;
+  notFound?: boolean;
+  title: string;
+  description: string;
+  meta: Array<Record<string, string>>;
+  links: Array<{ rel: string; href: string; hrefLang?: string }>;
+}
+
+const { lang, page, notFound = false, title, description, meta, links } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="author" content="Restaurante Ferran" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {meta.map((item) => item.name
+      ? <meta name={item.name} content={item.content} />
+      : item.property
+        ? <meta property={item.property} content={item.content} />
+        : null)}
+    {links.map((link) => <link rel={link.rel} href={link.href} hreflang={link.hrefLang} />)}
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Poppins:wght@300;400;500;600&display=swap" />
+  </head>
+  <body>
+    <AstroSite lang={lang} page={page} notFound={notFound} client:load />
+  </body>
+</html>

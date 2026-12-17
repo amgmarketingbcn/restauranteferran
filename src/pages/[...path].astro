@@ -1,0 +1,57 @@
+---
+import SiteLayout from "@/layouts/SiteLayout.astro";
+import { buildRouteHead, type PageKey, type Lang } from "@/lib/route-seo";
+import { resolveLegacyRedirect } from "@/lib/legacy-redirects";
+
+export const prerender = false;
+
+const legacyTarget = resolveLegacyRedirect(Astro.url);
+if (legacyTarget) return Astro.redirect(legacyTarget, 301);
+
+const normalizedPath = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const segments = normalizedPath.split("/").filter(Boolean);
+
+if (segments[0] === "es") {
+  const canonicalPath = `/${segments.slice(1).join("/")}` || "/";
+  return Astro.redirect(`${canonicalPath}${Astro.url.search}`, 301);
+}
+
+const prefixedLanguages = new Set<Lang>(["ca", "en", "fr"]);
+const lang = prefixedLanguages.has(segments[0] as Lang) ? (segments.shift() as Lang) : "es";
+const pathKey = segments.join("/");
+const pageByPath: Record<string, PageKey> = {
+  "": "",
+  restaurante: "restaurante",
+  galeria: "galeria",
+  carta: "carta",
+  menus: "menus",
+  contacto: "contacto",
+  "aviso-legal": "aviso-legal",
+  "politica-privacidad": "politica-privacidad",
+  "politica-de-cookies": "politica-de-cookies",
+};
+const page = pageByPath[pathKey];
+const notFound = page === undefined;
+if (notFound) Astro.response.status = 404;
+
+const seo = buildRouteHead(notFound ? "" : page, lang);
+const title = seo.meta.find((item) => "title" in item)?.title ?? "Restaurante Ferran";
+const description = seo.meta.find((item) => "name" in item && item.name === "description")?.content ?? "";
+const meta = seo.meta
+  .filter((item) => "property" in item || ("name" in item && item.name !== "description"))
+  .map((item) => {
+    if ("property" in item) return { property: item.property, content: item.content };
+    if ("name" in item) return { name: item.name, content: item.content };
+    return {};
+  });
+---
+
+<SiteLayout
+  lang={lang}
+  page={notFound ? "" : page}
+  notFound={notFound}
+  title={title}
+  description={description}
+  meta={meta}
+  links={seo.links}
+/>
