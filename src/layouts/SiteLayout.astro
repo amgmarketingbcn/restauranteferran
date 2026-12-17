@@ -1,5 +1,6 @@
 ---
 import "@/styles.css";
+import { ClientRouter } from "astro:transitions";
 import type { Lang, PageKey } from "@/lib/i18n";
 import { AstroSite } from "@/components/astro-site";
 
@@ -19,6 +20,7 @@ const { lang, page, notFound = false, title, description, meta, links } = Astro.
 <!doctype html>
 <html lang={lang}>
   <head>
+    <ClientRouter />
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="author" content="Restaurante Ferran" />
