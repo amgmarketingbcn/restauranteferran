@@ -35,3 +35,16 @@ Las imágenes y las fuentes personalizadas no están incluidas en la exportació
 ## Rutas
 
 El español usa rutas sin prefijo (`/`, `/carta`, `/menus`). Catalán, inglés y francés usan `/ca/`, `/en/` y `/fr/`. Las rutas antiguas y las equivalentes con `/es/` redirigen a sus URL canónicas.
+# Email de reservas en SiteGround
+
+La API guarda cada solicitud en PostgreSQL y envía un aviso al restaurante a `ferran.helen@gmail.com`. Para activar el envío, añade estas variables privadas en la configuración del proyecto Node.js de SiteGround:
+
+- `SMTP_HOST`: opcional; por defecto `mail.restauranteferran.com`.
+- `SMTP_PORT`: opcional; por defecto `465`.
+- `SMTP_USER`: dirección del buzón de SiteGround autorizado para enviar, por ejemplo `info@restauranteferran.com`.
+- `SMTP_PASS`: contraseña de ese buzón.
+- `SMTP_FROM`: dirección remitente autorizada; si se omite, se usa `SMTP_USER`.
+- `SMTP_SECURE`: opcional; por defecto `true` para SSL/TLS directo en el puerto 465.
+
+No pongas la contraseña en el repositorio. Tras añadir las variables, vuelve a desplegar y envía una reserva de prueba para confirmar la entrega.
+

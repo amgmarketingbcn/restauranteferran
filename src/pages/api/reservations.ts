@@ -3,6 +3,7 @@ import { reservationSlots } from "@/data/reservation-flow";
 import { getDatabase } from "@/lib/db.server";
 import { reservationRequests } from "../../../drizzle/schema";
 import { reservationSchema } from "@/lib/reservation-schema";
+import { sendReservationNotification } from "@/lib/reservation-email.server";
 
 export const prerender = false;
 
@@ -35,6 +36,12 @@ export const POST: APIRoute = async ({ request }) => {
       guests: value.guests,
       allergies: value.allergies || null,
     });
+    try {
+      await sendReservationNotification(value);
+    } catch (error) {
+      console.error("[reservations] notification email failed", error instanceof Error ? error.message : "unknown error");
+      return Response.json({ ok: false, reason: "notification" }, { status: 503 });
+    }
     return Response.json({ ok: true }, { status: 201 });
   } catch (error) {
     console.error("[reservations] database insert failed");
