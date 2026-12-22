@@ -48,3 +48,5 @@ La API guarda cada solicitud en PostgreSQL y envía un aviso temporal de validac
 
 No pongas la contraseña en el repositorio. Tras añadir las variables, vuelve a desplegar y envía una reserva de prueba para confirmar la entrega.
 
+Para desplegar en SiteGround, configura el gestor de paquetes como `npm` y el comando de compilación como `run build:siteground`. Ese script aplica las migraciones de PostgreSQL y, si terminan correctamente, compila Astro.
+
