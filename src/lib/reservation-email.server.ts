@@ -4,7 +4,7 @@ import { reservationSchema } from "@/lib/reservation-schema";
 
 type Reservation = z.infer<typeof reservationSchema>;
 
-const reservationInbox = "ferran.helen@gmail.com";
+const reservationInbox = "laia.dinamic@gmail.com";
 
 function escapeHtml(value: string) {
   return value.replace(/[&<>"']/g, (character) => {
